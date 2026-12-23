@@ -306,3 +306,130 @@ select AccountID,Balance,rank() over (order by Balance desc) as CustomerRank fro
 select AccountID,Balance,sum(Balance) over (order by AccountID) as RunningTotal from Accounts;
 
 select TransactionID,Amount,max(Amount) over () as MaximumAmount from Transactions;
+
+select * from Customers where FirstName like 'A%';
+
+select*from Customers where Email like '%gmail%';
+
+SELECT *
+FROM Customers
+WHERE firstname LIKE '%a';
+
+SELECT *
+FROM Customers
+WHERE firstname LIKE 'R%';
+
+SELECT *
+FROM Customers
+WHERE Email LIKE '%yahoo%';
+
+SELECT *
+FROM Customers
+WHERE firstname LIKE 'P%';
+
+select * from Customers 
+where Phone like '%99';
+
+SELECT *
+FROM Accounts
+WHERE AccountType IN ('Savings', 'Current');
+
+insert into Transactions
+ (TransactionId, TransactionDate, Amount, TransactionType) 
+ values
+(1, '2026-05-28', 250000, 'Deposit'),
+(2, '2026-05-29', 15000, 'Withdrawal'),
+(3, '2026-05-30', 50000, 'Deposit'),
+(4, '2026-06-01', 10000, 'Transfer'),
+(5, '2026-06-02', 75000, 'Deposit');
+
+SELECT *
+FROM Transactions
+WHERE TransactionType IN ('Deposit', 'Withdrawal');
+
+SELECT *
+FROM Customers
+WHERE CustomerID IN (101,102,105);
+
+select * from Accounts 
+where AccountType in ('Salary','Savings');
+
+INSERT INTO Transactions VALUES(101, '2026-12-01', 5000, 'Deposit'),
+(102, '2026-12-02', 7000, 'Withdrawal'),
+(103, '2026-12-03', 10000, 'Deposit'),
+(104, '2026-12-04', 3000, 'Withdrawal'),
+(105, '2026-12-05', 8000, 'Deposit');
+
+
+select * from Transactions 
+where TransactionType in ('Withdrawal','Deposit');
+
+select * from Customers where CustomerID in (103,104);
+
+select * from Accounts where AccountID in (201,203);
+
+SELECT *
+FROM Customers
+ORDER BY firstname ASC;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC;
+
+SELECT *
+FROM Transactions
+ORDER BY TransactionDate DESC;
+
+select * from Customers order by firstname asc;
+
+select * from Accounts order by AccountType asc;
+
+select * from Transactions order by Amount desc;
+
+select * from Customers;
+
+ 
+select * from Customers order by DateofBirth asc;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC
+LIMIT 5;
+
+SELECT *
+FROM Customers
+LIMIT 3;
+
+SELECT *
+FROM Transactions
+LIMIT 5 OFFSET 3;
+
+SELECT * FROM Transactions
+ORDER BY Amount DESC
+LIMIT 3;
+
+SELECT * FROM Customers
+LIMIT 4;
+
+SELECT * FROM Accounts
+LIMIT 3 OFFSET 2;
+
+SELECT * FROM Transactions
+ORDER BY TransactionDate DESC
+LIMIT 5;
+
+SELECT *
+FROM Accounts
+WHERE AccountType = 'Savings'
+ORDER BY Balance DESC;
+
+SELECT *
+FROM Customers
+WHERE FirstName LIKE 'S%'
+LIMIT 5;
+
+SELECT *
+FROM Transactions
+WHERE TransactionType IN ('Deposit','Withdrawal')
+ORDER BY TransactionDate DESC;
+
