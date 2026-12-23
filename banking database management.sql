@@ -32,7 +32,7 @@ CREATE TABLE AccountBranches (
     AssignmentDate DATE
 );
 
-CREATE TABLE Loans (
+CREATE TABLE Loans(
     LoanID INT,
     LoanAmount DECIMAL(10,2),
     InterestRate DECIMAL(5,2),
@@ -41,7 +41,7 @@ CREATE TABLE Loans (
 );
 
 
-
+select * from Loans;
 
 ALTER TABLE Customers ADD DateOfBirth DATE;
 ALTER TABLE Customers MODIFY Phone VARCHAR(20);
@@ -548,3 +548,70 @@ GROUP BY AccountType
 HAVING SUM(Balance) > 25000;
 
 select*from Accounts;
+
+INSERT INTO Loans (LoanID, LoanAmount, InterestRate, StartDate, EndDate, CustomerID)
+VALUES
+(1, 500000, 8.5, '2026-01-10', '2031-01-10', 101),
+(2, 300000, 9.0, '2026-02-15', '2030-02-15', 102),
+(3, 200000, 7.5, '2026-03-20', '2030-03-20', 103),
+(4, 150000, 11.0, '2026-04-05', '2029-04-05', 104),
+(5, 800000, 10.5, '2026-05-12', '2036-05-12', 105);
+
+Select
+    LoanID,
+    CustomerID, LoanAmount, RANK() OVER(
+        ORDER BY LoanAmount DESC
+    ) AS LoanRank
+FROM Loans;
+
+SELECT
+    LoanID,
+    CustomerID,
+    LoanAmount,
+    DENSE_RANK() OVER(
+        ORDER BY LoanAmount DESC
+    ) AS DenseRank
+FROM Loans;
+
+SELECT
+    LoanID,
+    CustomerID,
+    LoanAmount,
+    ROW_NUMBER() OVER(
+        ORDER BY LoanAmount DESC
+    ) AS RowNumber
+FROM Loans;
+
+SELECT
+    LoanID,
+    CustomerID,
+    LoanAmount,
+    ROW_NUMBER() OVER(
+        PARTITION BY CustomerID
+        ORDER BY LoanAmount DESC
+    ) AS RowNum
+FROM Loans;
+
+SELECT
+    LoanID, CustomerID,LoanAmount,
+    SUM(LoanAmount) OVER(
+        ORDER BY LoanAmount DESC
+    ) AS RunningTotal
+FROM Loans;
+
+SELECT
+    LoanID,
+    CustomerID,
+    LoanAmount,
+    LAG(LoanAmount) OVER(
+        ORDER BY LoanAmount DESC
+    ) AS PreviousLoanAmount
+FROM Loans;
+
+SELECT
+    LoanID, CustomerID, LoanAmount,
+    LEAD(LoanAmount) OVER(
+        ORDER BY LoanAmount DESC
+    ) AS NextLoanAmount
+FROM Loans;
+
